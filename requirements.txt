@@ -1,0 +1,13 @@
+trafilatura 
+requests 
+bs4 
+fitz 
+pytesseract 
+pillow 
+surya-ocr 
+faster-whisper 
+openai-whisper 
+datasketch
+langdetect
+pandas
+gradio
