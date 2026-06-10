@@ -1,12 +1,13 @@
 import trafilatura
 import requests
 import json
+import os
 from datetime import datetime
 
 def run_trafilatura(url, save_path="./output/web_outputs.jsonl"):
     
     try:
-        response = requests.get(url)
+        response = requests.get(url, timeout=(5, 30))
         response.raise_for_status()
     except requests.exceptions.RequestException as e:
         print(f"[ERROR] {url}: {e}")
@@ -27,6 +28,7 @@ def run_trafilatura(url, save_path="./output/web_outputs.jsonl"):
         }
 
         # append metadata and content to JSONL file
+        os.makedirs(os.path.dirname(save_path) or ".", exist_ok=True)
         with open(save_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(result, ensure_ascii=False) + "\n")
 

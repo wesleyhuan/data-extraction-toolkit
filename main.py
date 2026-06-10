@@ -37,7 +37,8 @@ with gr.Blocks() as demo:
         )
         ocr_output = gr.Textbox(label="OCR Text", lines=10)
         gr.Button("Perform OCR").click(
-            fn=lambda f: run_ocr(f.name),   # gr.File is an object, we need to .name to get the path
+            # gr.File is an object, we need to .name to get the path
+            fn=lambda f: run_ocr(f.name) if f else "⚠️ Please upload an image or PDF first.",
             inputs=file_input,
             outputs=ocr_output
         )
@@ -58,7 +59,8 @@ with gr.Blocks() as demo:
         )
         preprocess_output = gr.Textbox(label="Preprocessed Data Sample", lines=15)
         gr.Button("Preprocess Data").click(
-            fn=lambda f: preprocess_from_jsonl(f.name),   # ✅ 同 OCR，取 .name 拿路徑
+            # ✅ 同 OCR，取 .name 拿路徑
+            fn=lambda f: preprocess_from_jsonl(f.name) if f else "⚠️ Please upload a .jsonl file first.",
             inputs=jsonl_input,
             outputs=preprocess_output
         )
