@@ -56,6 +56,7 @@ def run_ocr(file_path, save_path="./output/ocr_outputs.jsonl"):
         "extracted_at": datetime.now().isoformat(),
         "content": full_text
     }
+    os.makedirs(os.path.dirname(save_path) or ".", exist_ok=True)
     with open(save_path, "a", encoding="utf-8") as f:
         f.write(json.dumps(result, ensure_ascii=False) + "\n")
 

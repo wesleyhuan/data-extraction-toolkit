@@ -1,11 +1,12 @@
 from datetime import datetime
 import json
+import os
 from faster_whisper import WhisperModel
 
 def transcribe_audio(file_path, save_path="./output/asr_outputs.jsonl"):
     # ── try GPU, fallback to CPU ──────────────
     try:
-        model = WhisperModel("base", device="gpu", compute_type="float16")
+        model = WhisperModel("base", device="cuda", compute_type="float16")
         print("Using GPU for ASR")
     except Exception as e:
         print(f"GPU failed: {e}")
@@ -28,6 +29,7 @@ def transcribe_audio(file_path, save_path="./output/asr_outputs.jsonl"):
             "extracted_at": datetime.now().isoformat(),
             "content": full_text
         }
+        os.makedirs(os.path.dirname(save_path) or ".", exist_ok=True)
         with open(save_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(result, ensure_ascii=False) + "\n")
         return full_text[:500]
